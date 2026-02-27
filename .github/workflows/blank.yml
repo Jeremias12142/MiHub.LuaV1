@@ -1,0 +1,60 @@
+print("Mi Hub Pro cargado correctamente")
+
+local player = game.Players.LocalPlayer
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = player.PlayerGui
+ScreenGui.ResetOnSpawn = false
+
+local Frame = Instance.new("Frame")
+Frame.Parent = ScreenGui
+Frame.Size = UDim2.new(0, 400, 0, 250)
+Frame.Position = UDim2.new(0.5, -200, 0.5, -125)
+Frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+Frame.BorderSizePixel = 0
+Frame.Active = true
+Frame.Draggable = true
+
+local Title = Instance.new("TextLabel")
+Title.Parent = Frame
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+Title.Text = "Mi Hub Pro"
+Title.TextColor3 = Color3.fromRGB(255,255,255)
+Title.BorderSizePixel = 0
+
+local Button1 = Instance.new("TextButton")
+Button1.Parent = Frame
+Button1.Size = UDim2.new(0, 160, 0, 40)
+Button1.Position = UDim2.new(0, 20, 0, 60)
+Button1.BackgroundColor3 = Color3.fromRGB(40,40,40)
+Button1.TextColor3 = Color3.fromRGB(255,255,255)
+Button1.Text = "Botón 1"
+
+Button1.MouseButton1Click:Connect(function()
+    print("Botón 1 presionado")
+end)
+
+local Button2 = Instance.new("TextButton")
+Button2.Parent = Frame
+Button2.Size = UDim2.new(0, 160, 0, 40)
+Button2.Position = UDim2.new(0, 20, 0, 110)
+Button2.BackgroundColor3 = Color3.fromRGB(40,40,40)
+Button2.TextColor3 = Color3.fromRGB(255,255,255)
+Button2.Text = "Botón 2"
+
+Button2.MouseButton1Click:Connect(function()
+    print("Botón 2 presionado")
+end)
+
+local Close = Instance.new("TextButton")
+Close.Parent = Frame
+Close.Size = UDim2.new(0, 40, 0, 40)
+Close.Position = UDim2.new(1, -40, 0, 0)
+Close.BackgroundColor3 = Color3.fromRGB(120,0,0)
+Close.Text = "X"
+Close.TextColor3 = Color3.fromRGB(255,255,255)
+
+Close.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
